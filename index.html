@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gopika Gopakumar — Interview Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0a07;
+  --surface: #181210;
+  --surface-2: #211a16;
+  --surface-3: #2a2118;
+  --terra: #d06848;
+  --terra-dim: rgba(208,104,72,0.15);
+  --amber: #e8a84c;
+  --amber-dim: rgba(232,168,76,0.13);
+  --teal: #4ab8a0;
+  --teal-dim: rgba(74,184,160,0.12);
+  --blue: #5b9cf6;
+  --blue-dim: rgba(91,156,246,0.12);
+  --coral: #e05c5c;
+  --coral-dim: rgba(224,92,92,0.13);
+  --green: #5ebd7a;
+  --green-dim: rgba(94,189,122,0.12);
+  --ink: #f0ebe6;
+  --ink-2: #c8bfb8;
+  --ink-3: #8a7f76;
+  --rule: rgba(255,255,255,0.07);
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --mono: 'DM Mono', monospace;
+  --syne: 'Syne', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.65; min-height: 100vh; }
+
+/* Layout */
+.shell { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; background: var(--surface); border-right: 1px solid var(--rule); padding: 28px 0 40px; position: sticky; top: 0; height: 100vh; overflow-y: auto; flex-shrink: 0; display: flex; flex-direction: column; }
+.sidebar-brand { padding: 0 20px 22px; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+.sidebar-brand strong { display: block; color: var(--terra); font-size: 10px; margin-bottom: 2px; }
+nav { padding: 14px 0; flex: 1; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 20px; cursor: pointer; border-left: 2px solid transparent; transition: all 0.15s; }
+.nav-item:hover { background: var(--surface-2); }
+.nav-item.active { border-left-color: var(--terra); background: var(--terra-dim); }
+.nav-num { font-family: var(--mono); font-size: 9px; color: var(--ink-3); width: 16px; }
+.nav-item.active .nav-num { color: var(--terra); }
+.nav-label { font-size: 12px; color: var(--ink-2); font-weight: 500; }
+.nav-item.active .nav-label { color: var(--terra); }
+.sidebar-footer { padding: 16px 20px 0; border-top: 1px solid var(--rule); font-size: 10px; color: var(--ink-3); line-height: 1.6; }
+
+.main { flex: 1; overflow-x: hidden; }
+.section { display: none; padding: 52px 48px 80px; max-width: 860px; }
+.section.active { display: block; }
+
+/* Header */
+.doc-header { margin-bottom: 44px; }
+.ark-tag { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 12px; }
+.doc-header h1 { font-family: var(--syne); font-size: 46px; line-height: 1.08; color: var(--ink); margin-bottom: 16px; }
+.doc-header h1 em { color: var(--terra); font-style: normal; }
+.header-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.mp { font-family: var(--mono); font-size: 10.5px; padding: 4px 12px; border-radius: 4px; font-weight: 500; }
+.mp-terra { background: var(--terra-dim); color: var(--terra); border: 1px solid rgba(208,104,72,0.3); }
+.mp-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(232,168,76,0.25); }
+.mp-neutral { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--rule); }
+.mp-coral { background: var(--coral-dim); color: var(--coral); border: 1px solid rgba(224,92,92,0.3); }
+
+/* Section headings */
+.section-eyebrow { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terra); margin-bottom: 8px; }
+.section-title { font-family: var(--syne); font-size: 28px; color: var(--ink); margin-bottom: 6px; }
+.section-deck { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; margin-bottom: 28px; max-width: 620px; }
+.rule { height: 1px; background: var(--rule); margin: 24px 0; }
+
+/* Cards */
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 22px 26px; margin-bottom: 16px; }
+.card-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 14px; letter-spacing: 0.01em; }
+.card-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
+
+/* Biz grid */
+.biz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.biz-card { background: var(--surface-2); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; }
+.biz-label { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terra); margin-bottom: 6px; }
+.biz-val { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+.biz-val strong { color: var(--ink); }
+
+/* Pitch block */
+.pitch-block { background: var(--surface-2); border-left: 3px solid var(--terra); border-radius: 0 8px 8px 0; padding: 18px 22px; font-size: 13.5px; line-height: 1.85; color: var(--ink-2); margin-bottom: 12px; }
+.pitch-block strong { color: var(--ink); }
+.fill { display: inline; background: var(--terra-dim); border: 1px dashed rgba(208,104,72,0.5); border-radius: 3px; padding: 1px 6px; font-family: var(--mono); font-size: 11px; color: var(--terra); }
+
+/* Keyword rows */
+.rule-row { display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--rule); align-items: flex-start; }
+.rule-row:last-child { border-bottom: none; }
+.rr-word { font-family: var(--mono); font-size: 11px; color: var(--terra); min-width: 130px; font-weight: 500; }
+.rr-how { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+
+/* Q&A */
+.qa-item { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.qa-item:last-child { border-bottom: none; }
+.q-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-bottom: 5px; }
+.q-text { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+.a-text { font-size: 13px; color: var(--ink-2); line-height: 1.75; }
+.a-text strong { color: var(--ink); }
+
+/* Tips */
+.tip { background: var(--amber-dim); border-left: 3px solid var(--amber); border-radius: 0 6px 6px 0; padding: 10px 14px; font-size: 12.5px; color: var(--amber); line-height: 1.6; margin-top: 10px; }
+.tip-terra { background: var(--terra-dim); border-left: 3px solid var(--terra); border-radius: 0 6px 6px 0; padding: 10px 14px; font-size: 12.5px; color: var(--terra); line-height: 1.6; margin-top: 10px; }
+.tip-teal { background: var(--teal-dim); border-left: 3px solid var(--teal); border-radius: 0 6px 6px 0; padding: 10px 14px; font-size: 12.5px; color: var(--teal); line-height: 1.6; margin-top: 10px; }
+
+/* Objection cards */
+.objection-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+.obj-header { display: flex; align-items: center; gap: 12px; padding: 16px 22px; cursor: pointer; user-select: none; }
+.obj-badge { font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 10px; border-radius: 3px; font-weight: 500; flex-shrink: 0; }
+.ob-coral { background: var(--coral-dim); color: var(--coral); border: 1px solid rgba(224,92,92,0.3); }
+.ob-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(232,168,76,0.25); }
+.ob-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(91,156,246,0.25); }
+.ob-teal { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(74,184,160,0.25); }
+.ob-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(94,189,122,0.25); }
+.obj-q { font-size: 13.5px; font-weight: 600; color: var(--ink); flex: 1; }
+.obj-toggle { font-size: 18px; color: var(--ink-3); transition: transform 0.2s; }
+.obj-body { display: none; padding: 0 22px 20px; }
+.obj-body.open { display: block; }
+.obj-answer { font-size: 13px; color: var(--ink-2); line-height: 1.8; }
+.obj-answer strong { color: var(--ink); }
+
+/* Portfolio items */
+.port-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); align-items: flex-start; }
+.port-item:last-child { border-bottom: none; }
+.port-num { font-family: var(--mono); font-size: 11px; color: var(--terra); min-width: 24px; margin-top: 2px; }
+.port-text { font-size: 13px; color: var(--ink-2); line-height: 1.65; }
+.port-text strong { color: var(--ink); }
+
+/* Ask items */
+.ask-item { padding: 13px 0; border-bottom: 1px solid var(--rule); }
+.ask-item:last-child { border-bottom: none; }
+.ask-q { font-size: 13.5px; font-weight: 600; color: var(--terra); margin-bottom: 5px; }
+.ask-why { font-size: 12.5px; color: var(--ink-3); line-height: 1.6; }
+.never-item { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink-3); }
+.never-item:last-child { border-bottom: none; }
+.never-x { color: var(--coral); font-weight: 700; flex-shrink: 0; }
+
+/* Close */
+.close-block { background: var(--surface-2); border: 1px solid var(--rule); border-radius: 10px; padding: 22px 26px; margin-bottom: 16px; }
+.close-block.border-l { border-left: 3px solid var(--terra); border-radius: 0 10px 10px 0; }
+.cb-tip { font-family: var(--mono); font-size: 10.5px; color: var(--teal); margin-top: 14px; line-height: 1.6; }
+
+/* Checklist */
+.checklist { list-style: none; }
+.checklist li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+.checklist li:last-child { border-bottom: none; }
+.checklist li::before { content: ''; width: 16px; height: 16px; border: 1.5px solid var(--ink-3); border-radius: 3px; flex-shrink: 0; margin-top: 2px; }
+
+@media (max-width: 700px) {
+  .shell { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; flex-wrap: wrap; padding: 12px; overflow-x: auto; }
+  nav { display: flex; flex-direction: row; flex-wrap: wrap; padding: 0; gap: 4px; }
+  .nav-item { padding: 6px 12px; border-left: none; border-bottom: 2px solid transparent; }
+  .nav-item.active { border-bottom-color: var(--terra); border-left-color: transparent; }
+  .section { padding: 24px 20px 60px; }
+  .biz-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="sidebar">
+    <div class="sidebar-brand"><strong>Ark Abroad</strong>Interview Playbook</div>
+    <nav>
+      <div class="nav-item active" onclick="show('s01',this)"><span class="nav-num">01</span><span class="nav-label">Know the Market</span></div>
+      <div class="nav-item" onclick="show('s02',this)"><span class="nav-num">02</span><span class="nav-label">The Pitch</span></div>
+      <div class="nav-item" onclick="show('s03',this)"><span class="nav-num">03</span><span class="nav-label">Common Q&A</span></div>
+      <div class="nav-item" onclick="show('s04',this)"><span class="nav-num">04</span><span class="nav-label">Objection Killers</span></div>
+      <div class="nav-item" onclick="show('s05',this)"><span class="nav-num">05</span><span class="nav-label">Portfolio Prep</span></div>
+      <div class="nav-item" onclick="show('s06',this)"><span class="nav-num">06</span><span class="nav-label">Ask These</span></div>
+      <div class="nav-item" onclick="show('s07',this)"><span class="nav-num">07</span><span class="nav-label">Close Strong</span></div>
+    </nav>
+    <div class="sidebar-footer">Prepared by <strong>Ark Abroad</strong> for Gopika Gopakumar. Confidential.</div>
+  </div>
+
+  <div class="main">
+
+    <!-- SECTION 01 -->
+    <div id="s01" class="section active">
+      <div class="doc-header">
+        <div class="ark-tag">Ark Abroad · Interview Playbook</div>
+        <h1>Gopika <em>Gopakumar</em></h1>
+        <div class="header-meta">
+          <span class="mp mp-terra">Junior Graphic / Editorial Designer</span>
+          <span class="mp mp-amber">Melbourne, VIC</span>
+          <span class="mp mp-neutral">Subclass 485 · Full Working Rights</span>
+        </div>
+      </div>
+
+      <div class="section-eyebrow">01 · Know the Market</div>
+      <div class="section-title">What you need to know before you walk in.</div>
+      <div class="section-deck">Melbourne's design market is specific. Publishing studios, in-house design teams, and creative agencies each hire differently. Know what you are walking into, and know how your background reads to each of them.</div>
+
+      <div class="card">
+        <div class="card-title">Who hires junior designers in Melbourne</div>
+        <div class="biz-grid">
+          <div class="biz-card">
+            <div class="biz-label">Publishing Houses</div>
+            <div class="biz-val">Value <strong>InDesign discipline, print production accuracy, editorial workflow</strong>. DK background is immediately credible here. They expect you to know spreads cold.</div>
+          </div>
+          <div class="biz-card">
+            <div class="biz-label">In-House Design Teams</div>
+            <div class="biz-val">Healthcare, retail, and corporate teams want <strong>brand consistency, fast turnaround, and minimal brief-to-execution friction</strong>. Thrive Holistic and Releaf experience is relevant here.</div>
+          </div>
+          <div class="biz-card">
+            <div class="biz-label">Creative Studios / Agencies</div>
+            <div class="biz-val">Want range and adaptability. <strong>3D renders, illustration, branding, print all in one person</strong> is unusual and valuable. Lead with your Blender and multi-tool range.</div>
+          </div>
+          <div class="biz-card">
+            <div class="biz-label">What They All Screen For</div>
+            <div class="biz-val"><strong>Portfolio first, then interview.</strong> Most junior design roles in Melbourne shortlist from Behance or portfolio link before booking a call. Your portfolio is the first interview.</div>
+          </div>
+          <div class="biz-card">
+            <div class="biz-label">Common Interview Format</div>
+            <div class="biz-val">1-2 rounds. First is often a 30-minute culture and background conversation. Second includes a <strong>portfolio walkthrough</strong>, sometimes a brief design task. Come prepared for both.</div>
+          </div>
+          <div class="biz-card">
+            <div class="biz-label">What Differentiates You</div>
+            <div class="biz-val">Internationally published editorial work (DK), RMIT award-winning graduate project, and 3D render capability. Most junior candidates have none of the three.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">What to say when asked "What kind of design roles are you targeting?"</div>
+        <div class="pitch-block">
+          "My background is strongest in editorial and publication design — I worked at Dorling Kindersley in India as an Assistant Art Editor, doing spread layout and original illustration for two internationally published titles. That is the work I want to grow in. But I also have a strong graphic design foundation across brand identity, marketing collateral, and 3D renders in Blender, so I can hold my own in an in-house team as well. The honest answer is I am most drawn to roles where there is a real production workflow and design integrity matters — not just social post turnaround."
+        </div>
+        <div class="tip-terra">This answer signals self-awareness and range without sounding unfocused. It tells the interviewer what to expect from you and what you value. Most junior candidates either over-narrow ("only editorial") or under-define ("anything design"). This does neither.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Key words interviewers use — and how to land on them</div>
+        <div class="rule-row"><span class="rr-word">Attention to detail</span><span class="rr-how">Every design role asks for this. Ground it in specifics: pre-press file prep at DK (bleed, colour profiles, resolution checks), not just a claim. Say: "At DK, I was responsible for pre-press accuracy before files went to the UK team."</span></div>
+        <div class="rule-row"><span class="rr-word">Brand consistency</span><span class="rr-how">Point to Thrive Holistic: you maintained visual consistency across two brand identities (Thrive and Centre4Health) simultaneously. That is a real example, not a general claim.</span></div>
+        <div class="rule-row"><span class="rr-word">End-to-end ownership</span><span class="rr-how">At DK, you took spreads from brief review to illustration to pre-press handover without passing the illustration to another team. That is full ownership. Use that word: "I owned the spread end-to-end."</span></div>
+        <div class="rule-row"><span class="rr-word">Tight deadlines</span><span class="rr-how">Publishing has hard print deadlines. Call that out directly. Mention that in a production pipeline, a missed deadline from one designer delays the whole team — and that you understood that pressure from day one.</span></div>
+        <div class="rule-row"><span class="rr-word">Cross-functional collaboration</span><span class="rr-how">At DK you worked with editorial, picture research, illustration, and a UK geography team across time zones. That is more cross-functional coordination than most junior candidates have ever done.</span></div>
+      </div>
+    </div>
+
+    <!-- SECTION 02 -->
+    <div id="s02" class="section">
+      <div class="section-eyebrow">02 · The Pitch</div>
+      <div class="section-title">60 seconds. Then stop.</div>
+      <div class="section-deck">Your answer to "tell me about yourself." This is the first thing they evaluate. It sets the frame for every question that follows.</div>
+
+      <div class="card">
+        <div class="card-title">Your 60-second pitch — deliver this, then stop</div>
+        <div class="pitch-block">
+          "I'm a graphic designer with a background in editorial publishing and brand design. I did my Master of Design Innovation and Technology at RMIT here in Melbourne, and before that, I worked as an Assistant Art Editor at Dorling Kindersley in India — <strong>I did spread layout and original illustration for two internationally published books in their Knowledge division.</strong>
+
+Since moving to Melbourne, I've been working as a Graphic Designer at Thrive Holistic Centre, handling both design and brand assets across two clinic identities, while also doing casual work to cover the bills. <strong>My final-year project at RMIT — a product called PLAYFORM — was recognised as the Most Impactful Startup Idea by RMIT Activator, which I'm genuinely proud of.</strong>
+
+My core tools are InDesign, Illustrator, Photoshop, Figma, and Blender for 3D renders. I'm based in Melbourne on a 485 visa with full working rights, available immediately, and I'm specifically looking for a junior design role where I can grow in editorial or publication work — or a strong in-house design team."
+        </div>
+        <div class="tip">Stop at 60 seconds. Do not fill the silence after. The last line they heard is the one they will remember — make it "junior design role where I can grow." That is the frame you want them holding.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Before you walk in — non-negotiables</div>
+        <ul class="checklist">
+          <li>Open your Behance and portfolio site on your phone the night before. Know which projects you are leading with and why.</li>
+          <li>Research the studio or company on LinkedIn. Find the person interviewing you, note what kind of work they do, mention something specific in the interview.</li>
+          <li>Know your DK project details cold — book titles, what division, what your exact role was on each spread.</li>
+          <li>Have your answer to "what is your visa situation?" ready and relaxed. It is a question, not an accusation.</li>
+          <li>Know your salary expectation. Have a number ready. Research SEEK Salary Insights for Junior Graphic Designer roles in Melbourne before you go in.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SECTION 03 -->
+    <div id="s03" class="section">
+      <div class="section-eyebrow">03 · Common Q&A</div>
+      <div class="section-title">The questions they will ask.</div>
+      <div class="section-deck">Every answer here is built from your real background. Do not memorise word for word — know the proof point, then let it breathe.</div>
+
+      <div class="card">
+        <div class="qa-item">
+          <div class="q-label">Almost certain opener</div>
+          <div class="q-text">Tell me about yourself.</div>
+          <div class="a-text">Deliver the pitch from Section 02. Stop at 60 seconds.</div>
+        </div>
+        <div class="qa-item">
+          <div class="q-label">Most important portfolio question</div>
+          <div class="q-text">Walk me through a project you're most proud of.</div>
+          <div class="a-text">Lead with DK. Say: <strong>"The project I'm proudest of is my work at Dorling Kindersley on two titles — LGBTQ+ History Book and Habitats."</strong> Then cover: what the brief was, what your exact scope was (layout plus illustration, self-managed so the illustration team could focus elsewhere), the production pipeline you worked in, and how you handled pre-press handover. End with what you learned about working inside a professional publishing workflow. Keep it under 2 minutes.
+          <div class="tip">Do not lead with PLAYFORM unless they ask about student work specifically. DK is a published, international credential. Lead with that.</div></div>
+        </div>
+        <div class="qa-item">
+          <div class="q-label">Range question</div>
+          <div class="q-text">How would you describe your design style or approach?</div>
+          <div class="a-text">"I don't think I have a fixed style — and I see that as an asset. At DK, the work had to serve the content and the publication standards, not my aesthetic. At Releaf, it had to serve a brand identity that was completely different. I adapt to the brief. What I do carry across everything is a strong attention to production accuracy — I care that the file is right, not just that it looks right."</div>
+        </div>
+        <div class="qa-item">
+          <div class="q-label">Collaboration</div>
+          <div class="q-text">Tell me about a time you worked with a team under pressure.</div>
+          <div class="a-text">Use DK. <strong>"At DK, I was working with editorial, picture research, illustration, and a UK geography team — across time zones, on a publishing deadline."</strong> Describe a specific moment where file access or communication was the constraint. What you did to keep things moving. What the outcome was. If you can't recall a specific incident, describe the system: you were the person UK reached out to when they needed file access because you had built that relationship proactively.</div>
+        </div>
+        <div class="qa-item">
+          <div class="q-label">Technical — print</div>
+          <div class="q-text">What is your experience with print production and pre-press?</div>
+          <div class="a-text">"My most hands-on print production experience is from DK. I handled bleed setup, colour profile checks (CMYK), margin and resolution accuracy, and typography sign-off before anything went to the UK production team. I understand that print-ready is different from screen-ready and that errors at the pre-press stage are expensive. I have also used InDesign's packaging and preflight tools to verify file integrity before handover."</div>
+        </div>
+        <div class="qa-item">
+          <div class="q-label">Adaptability</div>
+          <div class="q-text">Can you describe a time you had to learn something new quickly?</div>
+          <div class="a-text">"When I joined Releaf Group, 3D product renders were not something they had done before — they were relying on professional photography. I used Blender to generate product renders for client presentations and partner meetings. It let them communicate product concepts without a physical prototype and without the photography budget. That came from my own initiative, not a brief." Keep this tight — under 90 seconds.</div>
+        </div>
+        <div class="qa-item">
+          <div class="q-label">Career intent</div>
+          <div class="q-text">Why are you moving away from social media design?</div>
+          <div class="a-text">"I was not hired for social media design — I ended up doing it at both Australian roles because that is what the teams needed. My training and the work I care most about is in editorial and publication design. The DK role is the closest I've gotten to the work I want to do full-time. I'm not running away from social media — I'm moving toward the work I was actually trained for."
+          <div class="tip-teal">This question is almost certain if they have read your LinkedIn or resume carefully. Have this answer ready and say it without apology.</div></div>
+        </div>
+        <div class="qa-item">
+          <div class="q-label">Closing question</div>
+          <div class="q-text">Do you have any questions for us?</div>
+          <div class="a-text">Go to Section 06. Pick two or three. Ask the one about what success looks like in the first six months — that answer gives you your material for the close.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 04 -->
+    <div id="s04" class="section">
+      <div class="section-eyebrow">04 · Objection Killers</div>
+      <div class="section-title">Every hard question. Every answer.</div>
+      <div class="section-deck">These are the questions behind the questions — the hesitations a hiring manager has that they may not say out loud. Handle them before they become problems.</div>
+
+      <div class="objection-card">
+        <div class="obj-header" onclick="toggleObj(this)">
+          <span class="obj-badge ob-coral">Most Critical</span>
+          <span class="obj-q">"Your visa — are you on a student visa? Can you work full time?"</span>
+          <span class="obj-toggle">+</span>
+        </div>
+        <div class="obj-body open">
+          <div class="obj-answer">"I'm on a Subclass 485 — a graduate visa, not a student visa. <strong>It gives me full working rights with no hour restrictions.</strong> I can work full time, exactly like a local hire. The 485 is typically valid for two to four years depending on the degree and location. I have [<span class="fill">X years</span>] remaining. I want to be upfront about it because I know it comes up, and I'd rather you have the full picture now than find out later."
+
+<div class="tip">Raise this yourself if they don't. Interviewers who are uncertain about visa status sometimes talk themselves out of hiring before they have checked the facts. You naming it first, calmly and completely, removes the uncertainty. Say "full working rights, no hour restrictions" — those are the exact words that matter.</div></div>
+        </div>
+      </div>
+
+      <div class="objection-card">
+        <div class="obj-header" onclick="toggleObj(this)">
+          <span class="obj-badge ob-amber">High Priority</span>
+          <span class="obj-q">"You don't have much local Australian studio experience."</span>
+          <span class="obj-toggle">+</span>
+        </div>
+        <div class="obj-body open">
+          <div class="obj-answer">"That's fair — my strongest design credential is from India, not from an Australian studio. But the DK work was for a UK publishing division, on internationally distributed titles, inside a professional production pipeline. The standards were not regional. Since arriving in Melbourne, I've been building local experience through Thrive Holistic, the Swanston Gazette, and Releaf Group. I've also just completed a Master's at RMIT. <strong>The portfolio shows Australian market work alongside the publishing depth — I'd rather you judge from that than from the geography on the resume."</strong></div>
+        </div>
+      </div>
+
+      <div class="objection-card">
+        <div class="obj-header" onclick="toggleObj(this)">
+          <span class="obj-badge ob-amber">High Priority</span>
+          <span class="obj-q">"You've been doing a lot of social media and marketing design — is that really your strength?"</span>
+          <span class="obj-toggle">+</span>
+        </div>
+        <div class="obj-body">
+          <div class="obj-answer">"It's what I've been asked to do in my Australian roles, but it's not the core of my training or the work I'm most capable of. My editorial design background — DK, the Swanston Gazette, the RMIT major project — is where my real depth is. Social media design gave me speed and brand consistency experience, which is genuinely useful. But if you are looking for someone who can own a spread, manage a print production pipeline, or bring visual rigour to long-form content, <strong>that's where I'll do my best work."</strong></div>
+        </div>
+      </div>
+
+      <div class="objection-card">
+        <div class="obj-header" onclick="toggleObj(this)">
+          <span class="obj-badge ob-blue">Worth Addressing</span>
+          <span class="obj-q">"You're a recent graduate. Do you have enough experience for this role?"</span>
+          <span class="obj-toggle">+</span>
+        </div>
+        <div class="obj-body">
+          <div class="obj-answer">"I graduated from RMIT in 2025, but I started designing professionally in 2022 — the DK role, then Tekion Corp as a UX/Product Design intern, then Australian roles. That's three years of professional design work before this conversation. I also came with a Bachelor of Design behind me before starting the Master's. <strong>The title says graduate because RMIT just ended. The experience started earlier."</strong></div>
+        </div>
+      </div>
+
+      <div class="objection-card">
+        <div class="obj-header" onclick="toggleObj(this)">
+          <span class="obj-badge ob-teal">Situational</span>
+          <span class="obj-q">"What's your salary expectation?"</span>
+          <span class="obj-toggle">+</span>
+        </div>
+        <div class="obj-body">
+          <div class="obj-answer">"Based on SEEK data for junior graphic and editorial designer roles in Melbourne, I'm targeting <span class="fill">$XX,000 to $XX,000</span>. I'm open to a conversation — if the role is the right fit and there's room to grow, the exact number is negotiable." 
+          <div class="tip">Research this on SEEK Salary Insights before every interview. The range shifts by studio type and company size. Never answer with a single number — always give a range, and always leave room to negotiate up.</div></div>
+        </div>
+      </div>
+
+      <div class="objection-card">
+        <div class="obj-header" onclick="toggleObj(this)">
+          <span class="obj-badge ob-green">Lower Risk</span>
+          <span class="obj-q">"Your portfolio has a wide range — are you a specialist or a generalist?"</span>
+          <span class="obj-toggle">+</span>
+        </div>
+        <div class="obj-body">
+          <div class="obj-answer">"Honestly, both — and I think that's the right answer for where I am in my career. My depth is in editorial and publication design. My range covers brand identity, illustration, 3D renders, and UX research. <strong>The range came from necessity — each role needed different things, and I adapted. The editorial depth came from genuine interest and formal training.</strong> In this role, I'd be drawing on both."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 05 -->
+    <div id="s05" class="section">
+      <div class="section-eyebrow">05 · Portfolio Prep</div>
+      <div class="section-title">The portfolio walkthrough is the real interview.</div>
+      <div class="section-deck">Most junior design interviews come down to the portfolio review. Know what to show, what order to show it in, and what to say about each piece.</div>
+
+      <div class="card">
+        <div class="card-title">Lead with these — in this order</div>
+        <div class="port-item">
+          <span class="port-num">01</span>
+          <span class="port-text"><strong>DK Books — LGBTQ+ History Book and Habitats spreads.</strong> This is your anchor piece. Open with it. Explain the production context (internationally published, Knowledge division, pre-press pipeline), show the spread layout and your original illustrations, and say specifically that you managed your own illustration so the illustration team could focus elsewhere. That detail signals professional maturity.</span>
+        </div>
+        <div class="port-item">
+          <span class="port-num">02</span>
+          <span class="port-text"><strong>PLAYFORM — RMIT Major Project.</strong> Frame this as your most recent and most independently driven work. Mention the two awards (Most Impactful Startup, Fabrication Award) without overselling. Show the research behind it, not just the output — this signals the depth of your thinking, which is what RMIT-trained designers are expected to demonstrate.</span>
+        </div>
+        <div class="port-item">
+          <span class="port-num">03</span>
+          <span class="port-text"><strong>Releaf Group — 3D product renders in Blender.</strong> This one surprises people. A junior designer who can generate photorealistic renders without a photography budget is genuinely unusual. Explain the brief: client presentations, product concept visualisation, cost saving at seed stage. Keep it tight — one or two images and the business context.</span>
+        </div>
+        <div class="port-item">
+          <span class="port-num">04</span>
+          <span class="port-text"><strong>Thrive Holistic / Centre4Health — brand consistency across two identities.</strong> Show this if the role is in-house or brand-heavy. Two brands, one designer, maintained simultaneously. That is a real test of brand discipline.</span>
+        </div>
+        <div class="port-item">
+          <span class="port-num">05</span>
+          <span class="port-text"><strong>Swanston Gazette — editorial illustration and print layout.</strong> Keep this brief. It is supporting evidence for the editorial angle, not a headline piece. One or two spreads, one sentence about the publication context.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">How to talk through each piece</div>
+        <div class="rule-row"><span class="rr-word">Start with context</span><span class="rr-how">What was the brief, who was the client, what were the constraints? This shows you understand design as a problem-solving activity, not just output.</span></div>
+        <div class="rule-row"><span class="rr-word">Name your exact role</span><span class="rr-how">At DK especially, be specific: "I designed this spread, including the original illustration. I was responsible for pre-press handover." Do not let them assume you were one of ten people doing the same task.</span></div>
+        <div class="rule-row"><span class="rr-word">Show the process</span><span class="rr-how">If you have sketches, early drafts, or reference boards — show them. Interviewers in editorial and publication design want to see how you think, not just what you produced.</span></div>
+        <div class="rule-row"><span class="rr-word">End with the outcome</span><span class="rr-how">Published titles, client approval, award recognition. Ground the work in a real result wherever possible.</span></div>
+        <div class="rule-row"><span class="rr-word">Leave room</span><span class="rr-how">After walking through a piece, stop and ask: "Does that give you enough context, or would you like me to go deeper on any part?" That signals confidence and gives them control.</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Portfolio format</div>
+        <ul class="checklist">
+          <li>Have your Behance link ready to share. Make sure every project has a written description — not just images. Interviewers who review before the interview read those descriptions.</li>
+          <li>Bring a printed or tablet portfolio to in-person interviews. It shows preparation. Six to eight spreads maximum — quality over volume.</li>
+          <li>Know the file sizes of your digital work. Publishing clients will ask about resolution, colour mode, and print readiness.</li>
+          <li>If they ask for a design task or brief before the second interview, treat it like a paid brief. DK-level production standards, even for a simple exercise.</li>
+        </ul>
+      </div>
+
+      <div class="tip-terra">Your portfolio at behance.net/iamgopika and ggopika.myportfolio.com is already live. Before every interview, visit both links to confirm they load correctly, all images are visible, and project descriptions are current. One broken link at interview has cost candidates the role.</div>
+    </div>
+
+    <!-- SECTION 06 -->
+    <div id="s06" class="section">
+      <div class="section-eyebrow">06 · Ask These</div>
+      <div class="section-title">Questions that prove you think beyond the job description.</div>
+      <div class="section-deck">Pick three. The first two matter most. The last one gives you your material for the close.</div>
+
+      <div class="card">
+        <div class="card-title">Ask these — pick three</div>
+        <div class="ask-item">
+          <div class="ask-q">"What does a strong first six months look like for someone in this role?"</div>
+          <div class="ask-why">This is the most important question you can ask. Their answer tells you what they actually value. It also gives you the exact language for your closing line — you will reference something specific from their answer.</div>
+        </div>
+        <div class="ask-item">
+          <div class="ask-q">"How does the design team work with editorial or other departments day to day?"</div>
+          <div class="ask-why">Shows you are thinking about workflow and collaboration, not just your own output. Especially relevant for editorial or in-house roles where cross-department coordination is constant.</div>
+        </div>
+        <div class="ask-item">
+          <div class="ask-q">"What is the biggest design challenge the team is working through right now?"</div>
+          <div class="ask-why">Signals genuine curiosity about the business, not just the job. The answer will tell you something real about the team's current state — and whether it is somewhere you want to work.</div>
+        </div>
+        <div class="ask-item">
+          <div class="ask-q">"Is there a particular part of the portfolio you'd like me to go deeper on?"</div>
+          <div class="ask-why">This one can be asked at any point in the interview when you have finished a section. It gives them permission to probe, which most interviewers appreciate — and it shows confidence in your work.</div>
+        </div>
+        <div class="ask-item">
+          <div class="ask-q">"What tools or software does the team use day to day — is there anything I should be brushing up on before starting?"</div>
+          <div class="ask-why">Shows you are thinking about practical readiness, not just getting the offer. It also prompts them to reveal any tool they use that is not on the JD — useful information if you get a second interview or an offer.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Never ask these</div>
+        <div class="never-item"><span class="never-x">X</span>"What does your company do?" — The JD and ten minutes of research should have answered this. Asking it signals you did not prepare.</div>
+        <div class="never-item"><span class="never-x">X</span>"Is this role on-site or can I work from home?" — If the JD did not say, ask after the offer. Asking in the first interview signals your primary concern is convenience.</div>
+        <div class="never-item"><span class="never-x">X</span>"How soon can I expect feedback?" — Fine to ask at the very end, after you have asked two substantive questions. Do not make it your first or only question.</div>
+        <div class="never-item"><span class="never-x">X</span>Nothing. Saying "no, I think you've covered everything" closes the interview on a flat note. Always have at least two questions ready.</div>
+      </div>
+    </div>
+
+    <!-- SECTION 07 -->
+    <div id="s07" class="section">
+      <div class="section-eyebrow">07 · Close Strong</div>
+      <div class="section-title">Leave them with no doubt.</div>
+      <div class="section-deck">The last impression is the one that stays. Most candidates let the interview trail off. Do not.</div>
+
+      <div class="close-block">
+        <div class="card-label">Closing line — say this before you leave</div>
+        <p style="font-size:13.5px;color:var(--ink-2);line-height:1.85;margin-bottom:14px;">
+          "Before I go — I want to say directly that I'm genuinely interested in this role, not just because it's a design job. <strong>[Reference something specific they said about the team, the work, or the challenge they mentioned.]</strong>
+
+I know the strongest part of my background is from publishing rather than Australian studio work, and that's a fair thing to weigh. But what I can show you is three years of professional design work, an internationally published editorial credit, and a graduate project that won two awards. I think the portfolio makes the case better than I can in words.
+
+What do the next steps look like from your side?"
+        </p>
+        <div class="cb-tip">Naming your own weakness in the close, before they surface it, signals integrity. It also reframes the conversation — instead of them sitting with a concern, you have addressed it and moved past it. The question "what do the next steps look like" ends the meeting with forward momentum, not a flat goodbye.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">After the interview — same day</div>
+        <ul class="checklist">
+          <li>Send a 3-sentence follow-up email within 3 hours. Thank them, reference one specific thing from the conversation (not generic), and restate your interest in one line.</li>
+          <li>If you promised to send any additional portfolio work or a specific file, send it in this email. Do not make them follow up.</li>
+          <li>Write down the priorities and concerns they mentioned while they are fresh. These inform how you position yourself in any second interview.</li>
+        </ul>
+      </div>
+
+      <div class="close-block border-l">
+        <div class="card-label">One last thing</div>
+        <p style="font-size:13.5px;color:var(--ink-2);line-height:1.85;">
+          You have two internationally published editorial credits from DK, an award-winning graduate project from RMIT, and a 3D render capability that most junior designers do not have. You have worked across publishing, healthcare, and brand design. You have done that in two countries.
+
+The gap is Australian studio experience — and it is real. But a portfolio review will do more to close that gap than any CV can.
+
+<strong>Walk in prepared. Walk them through the work. The work is good enough.</strong>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+function toggleObj(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.obj-toggle');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  toggle.textContent = isOpen ? '+' : '-';
+}
+</script>
+</body>
+</html>
